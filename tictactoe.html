@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tic-Tac-Toe</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            gap: 8px;
+            width: fit-content;
+            margin: 20px auto;
+        }
+
+        .cell {
+            width: 100px;
+            height: 100px;
+            background: #f0f0f0;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            font-size: 48px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cell:hover {
+            background: #e0e0e0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Tic-Tac-Toe</h1>
+    <p id="status">X's turn</p>
+
+    <div id="board">
+        <div class="cell" id="c0" onclick="clickCell(0)"></div>
+        <div class="cell" id="c1" onclick="clickCell(1)"></div>
+        <div class="cell" id="c2" onclick="clickCell(2)"></div>
+        <div class="cell" id="c3" onclick="clickCell(3)"></div>
+        <div class="cell" id="c4" onclick="clickCell(4)"></div>
+        <div class="cell" id="c5" onclick="clickCell(5)"></div>
+        <div class="cell" id="c6" onclick="clickCell(6)"></div>
+        <div class="cell" id="c7" onclick="clickCell(7)"></div>
+        <div class="cell" id="c8" onclick="clickCell(8)"></div>
+    </div>
+
+    <button onclick="resetGame()">New Game</button>
+
+
+
+
+<script>
+    //Step 1: Track the game state
+    var board = ['',  '',  '',  '',  '',  '',  '',  '', '' ];
+    var currentPlayer = 'X';
+    var gameOver = false;
+
+    //Ster 2: All possible winning combination (by cell index)
+    var winCombos = [
+        [0,1,2], [3,4,5], [6,7,8],  //rows
+        [0,3,6], [1,4,7], [2,5,8],  //columns
+        [0,4,8], [2,4,6]
+        ];
+
+        //Step 3: When a cell is clicked
+        function clickCell (index) {
+            if (gameOver) return;   //stop if game ended
+            if (board[index] !=='') return;  //stop if cell is taken
+
+            board[index] = currentPlayer;
+            document.getElementById('c' + index).textContent = currentPlayer;
+
+            if(checkWinner()) {
+                document.getElementById('status').textContent = currentPlayer + ' wins!';
+                gameOver = true;
+            }else if(board.every (function(cell) {return cell !== '';})) {
+                document.getElementById('status').textContent = "It's a draw!";
+                gameOver = true;
+            } else {
+                currentPlayer = (currentPlayer === 'X') ? 'O' : 'X';
+                document.getElementById('status').textContent = currentPlayer + "'s turn";
+            }           
+            }
+
+            function checkWinner() {
+                for (var i=0; i< winCombos.length; i++){
+                    var a = winCombos[i][0];
+                    var b = winCombos[i][1];
+                    var c = winCombos[i][2];
+                    if(board[a] !=='' && board[a] == board[b] && board[b] == board[c]) {
+                        return true;
+                    }
+                }
+                return  false;
+            }
+
+            function resetGame(){
+                board = ['', '', '', '', '', '', '', '', ''];
+                currentPlayer = 'X';
+                gameOver = false;
+                document.getElementById('status').textContent = "X's turn";
+                for (var i = 0; i < 9; i++) {
+                    document.getElementById('c' + i).textContent = '';
+                }
+                
+                }
+</script>
+
+
+</body>
+</html>
